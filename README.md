@@ -1,8 +1,9 @@
 # Mon Noël
 
-Compte à rebours de Noël et organisateur de Secret Santa, en français. Le site
-est une application web installable (PWA) et peut fonctionner hors ligne après
-son premier chargement.
+Compte à rebours de Noël et organisateur de Secret Santa, en français. Partagez
+le lien sur Facebook, WhatsApp, par e-mail ou avec le menu de partage du
+téléphone. Le site est une application web installable (PWA) et peut fonctionner
+hors ligne après son premier chargement.
 
 ## Déploiement gratuit sur Netlify
 

@@ -14,7 +14,14 @@ const drawState = document.querySelector("#draw-state");
 const toast = document.querySelector("#toast");
 const installButton = document.querySelector("#install-button");
 const downloadLink = document.querySelector("#download-link");
+const shareNativeButton = document.querySelector("#share-native");
+const shareFacebookLink = document.querySelector("#share-facebook");
+const shareWhatsappLink = document.querySelector("#share-whatsapp");
+const shareEmailLink = document.querySelector("#share-email");
+const copyShareLinkButton = document.querySelector("#copy-share-link");
 let installPrompt = null;
+const appUrl = new URL("./", window.location.href).href;
+const shareMessage = "Joyeux Noël ! Découvrez le compte à rebours et le Secret Santa :";
 
 let participants = JSON.parse(localStorage.getItem("xmas-participants") || "[]");
 let draw = JSON.parse(localStorage.getItem("xmas-draw") || "{}");
@@ -185,6 +192,56 @@ function updateCountdown() {
 render();
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
+
+shareFacebookLink.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(appUrl)}`;
+shareWhatsappLink.href = `https://wa.me/?text=${encodeURIComponent(`${shareMessage} ${appUrl}`)}`;
+shareEmailLink.href = `mailto:?subject=${encodeURIComponent("Mon Noël — Secret Santa")}&body=${encodeURIComponent(`${shareMessage}\n${appUrl}`)}`;
+
+shareNativeButton.addEventListener("click", async () => {
+  if (!navigator.share) {
+    await copyAppLink();
+    return;
+  }
+  try {
+    await navigator.share({
+      title: "Mon Noël — Secret Santa",
+      text: shareMessage,
+      url: appUrl
+    });
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      showToast("Le partage n’a pas pu être ouvert.");
+    }
+  }
+});
+
+copyShareLinkButton.addEventListener("click", copyAppLink);
+
+async function copyAppLink() {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(appUrl);
+    } else {
+      copyWithLegacyClipboard(appUrl);
+    }
+    showToast("Lien de l’application copié !");
+  } catch {
+    showToast("Copie impossible dans ce navigateur. Utilisez un bouton de partage.");
+  }
+}
+
+function copyWithLegacyClipboard(value) {
+  const field = document.createElement("textarea");
+  field.value = value;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.appendChild(field);
+  field.select();
+  const copied = document.execCommand("copy");
+  field.remove();
+  if (!copied) throw new Error("Clipboard access was denied.");
+}
 
 fetch(downloadLink.href, { method: "HEAD" })
   .then(response => {

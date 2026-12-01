@@ -1,4 +1,4 @@
-const CACHE_NAME = "mon-noel-v1";
+const CACHE_NAME = "mon-noel-v2";
 const APP_FILES = [
   "./",
   "./index.html",

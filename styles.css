@@ -240,6 +240,37 @@ h1 { margin: 0; color: var(--red-dark); font-size: clamp(48px, 6vw, 74px); line-
 .quick-card h2 { margin: 0 0 5px; font-size: 18px; }
 .quick-card p { margin: 0; color: var(--muted); font-family: Arial, sans-serif; font-size: 13px; }
 .icon-btn { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; color: var(--red); background: white; }
+.share-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 18px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.86);
+}
+.share-copy h2 { margin: 0 0 6px; font-size: 19px; }
+.share-copy p { margin: 0; color: var(--muted); font-family: Arial, sans-serif; font-size: 13px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--red);
+  background: white;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.share-button:hover { border-color: var(--gold); background: #fffaf0; }
+.share-native { color: white; border-color: var(--red); background: var(--red); }
 
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 10px 0 28px; }
 .section-heading h1 { font-size: 58px; }
@@ -329,6 +360,8 @@ h1 { margin: 0; color: var(--red-dark); font-size: clamp(48px, 6vw, 74px); line-
   .gift-large { left: 25%; }
   .gift-small { right: 12%; }
   .quick-cards, .santa-layout { grid-template-columns: 1fr; }
+  .share-card { align-items: flex-start; flex-direction: column; }
+  .share-actions { width: 100%; }
   .reveal-panel { min-height: 380px; }
   .participants-panel { min-height: auto; }
   h1 { font-size: 52px; }
