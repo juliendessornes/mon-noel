@@ -4,9 +4,20 @@ Compte à rebours de Noël et organisateur de Secret Santa, en français. Le sit
 est une application web installable (PWA) et peut fonctionner hors ligne après
 son premier chargement.
 
+## Déploiement gratuit sur Netlify
+
+1. Connectez-vous à Netlify avec GitHub.
+2. Choisissez **Add new site → Import an existing project**.
+3. Sélectionnez le dépôt `juliendessornes/mon-noel` et la branche `main`.
+4. Laissez la commande de build vide et utilisez `.` comme dossier de publication.
+5. Netlify publie le site sous une adresse `*.netlify.app`.
+
+La configuration `netlify.toml` est déjà incluse. Une fois l’adresse Netlify
+choisie, mettez à jour l’URL canonique et le sitemap pour le référencement.
+
 ## Utilisation
 
-- **Web** : ouvrez la page GitHub Pages.
+- **Web** : ouvrez l’adresse publique Netlify ou GitHub Pages.
 - **Android** : ouvrez le site HTTPS dans Chrome, puis choisissez
   **⋮ → Installer l’application**.
 - **iPhone/iPad** : ouvrez le site HTTPS dans Safari, puis choisissez
