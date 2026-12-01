@@ -1,0 +1,28 @@
+MON NOEL — SECRET SANTA
+
+DEMARRER SUR WINDOWS
+1. Extrayez Mon-Noel.zip dans un dossier.
+2. Ouvrez PowerShell dans ce dossier.
+3. Lancez :
+   powershell -ExecutionPolicy Bypass -File .\Lancer-Mon-Noel.ps1
+4. Le navigateur s'ouvrira sur http://127.0.0.1:4173.
+   Laissez PowerShell ouvert pendant l'utilisation.
+
+INSTALLER SUR VOTRE APPAREIL
+Ouvrez l'adresse dans Edge ou Chrome, puis utilisez le bouton « Installer »
+ou le menu du navigateur (« Installer l’application » / « Ajouter à l’écran
+d’accueil »). Après le premier chargement, l’application fonctionne hors ligne.
+
+ANDROID ET IPHONE/IPAD
+Pour installer l’application sur un téléphone, publiez d’abord les fichiers
+du site sur un hébergement HTTPS public. Ouvrez ensuite son adresse :
+- Android : dans Chrome, menu ⋮ > « Installer l’application ».
+- iPhone/iPad : dans Safari, bouton Partager > « Sur l’écran d’accueil ».
+L’adresse locale 127.0.0.1 n’est accessible que depuis l’ordinateur lui-même.
+Site public : https://juliendessornes.github.io/mon-noel/
+
+UTILISER SUR D'AUTRES APPAREILS
+Le ZIP peut être extrait et démarré sur chaque ordinateur Windows. Pour ouvrir
+une même adresse depuis n'importe où (et partager un site), il faut publier les
+fichiers sur un hébergement HTTPS. Les participants et le tirage sont stockés
+localement dans le navigateur : ils ne sont pas synchronisés entre appareils.

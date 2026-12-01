@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Mon Noël — Secret Santa",
+  "short_name": "Mon Noël",
+  "description": "Compte à rebours de Noël et organisateur de Secret Santa.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#9e2b25",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

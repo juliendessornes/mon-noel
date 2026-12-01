@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#9e2b25">
+  <meta name="description" content="Mon Noël : compte à rebours festif et tirage au sort Secret Santa. Gratuit, simple et utilisable hors ligne.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://juliendessornes.github.io/mon-noel/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mon Noël — Secret Santa">
+  <meta property="og:description" content="Le compte à rebours de Noël et un tirage Secret Santa facile à organiser.">
+  <meta property="og:url" content="https://juliendessornes.github.io/mon-noel/">
+  <title>Joyeux Noël — Secret Santa</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Accueil">
+      <span class="brand-mark">★</span>
+      <span>Mon Noël</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <button class="nav-link active" data-section="accueil">Accueil</button>
+      <button class="nav-link" data-section="secret-santa">Secret Santa</button>
+    </nav>
+    <button class="install-btn" id="install-button">Installer</button>
+  </header>
+
+  <main>
+    <section id="accueil" class="section active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Bienvenue dans la magie de Noël</p>
+          <h1>Avant le grand jour...</h1>
+          <p class="subtitle">Préparez vos cadeaux, invitez vos proches et savourez chaque instant.</p>
+
+          <div class="countdown" aria-label="Compte à rebours">
+            <div class="countdown-item">
+              <strong id="days">000</strong>
+              <span>Jours</span>
+            </div>
+            <div class="countdown-item">
+              <strong id="hours">00</strong>
+              <span>Heures</span>
+            </div>
+            <div class="countdown-item">
+              <strong id="minutes">00</strong>
+              <span>Minutes</span>
+            </div>
+            <div class="countdown-item">
+              <strong id="seconds">00</strong>
+              <span>Secondes</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="primary-btn" id="open-santa">Organiser le Secret Santa <span>→</span></button>
+            <a class="download-link" id="download-link" href="Mon-Noel.zip" download>Télécharger l’application</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="moon"></div>
+          <div class="star star-a">✦</div>
+          <div class="star star-b">✦</div>
+          <div class="star star-c">✦</div>
+          <div class="gift gift-large">
+            <div class="gift-lid"></div>
+            <div class="gift-body"></div>
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+            <div class="bow bow-left"></div>
+            <div class="bow bow-right"></div>
+          </div>
+          <div class="gift gift-small">
+            <div class="gift-lid"></div>
+            <div class="gift-body"></div>
+            <div class="gift-ribbon-v"></div>
+          </div>
+          <div class="ground"></div>
+        </div>
+      </div>
+
+      <div class="quick-cards">
+        <article class="quick-card">
+          <span class="card-icon">🎁</span>
+          <div>
+            <h2>Secret Santa</h2>
+            <p id="participant-count">Aucun participant pour le moment</p>
+          </div>
+          <button class="icon-btn" data-section="secret-santa" aria-label="Ouvrir Secret Santa">→</button>
+        </article>
+        <article class="quick-card">
+          <span class="card-icon">❄️</span>
+          <div>
+            <h2>Prochain Noël</h2>
+            <p id="next-christmas">25 décembre</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="secret-santa" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Le tirage au sort</p>
+          <h1>Secret Santa</h1>
+        </div>
+        <button class="secondary-btn" id="back-home">← Accueil</button>
+      </div>
+
+      <div class="santa-layout">
+        <aside class="participants-panel">
+          <h2>Participants</h2>
+          <p class="panel-help">Ajoutez au moins 3 personnes.</p>
+
+          <form id="participant-form" class="participant-form">
+            <input id="participant-name" type="text" maxlength="30" placeholder="Nom du participant" autocomplete="off">
+            <button type="submit" aria-label="Ajouter">+</button>
+          </form>
+
+          <div id="participants-list" class="participants-list"></div>
+
+          <button class="primary-btn full" id="draw-button">Faire le tirage</button>
+          <button class="text-btn" id="reset-button">Recommencer</button>
+        </aside>
+
+        <div class="reveal-panel">
+          <div id="empty-state" class="empty-state">
+            <div class="envelope">✉</div>
+            <h2>Le tirage vous attend</h2>
+            <p>Ajoutez les participants, puis lancez le tirage. Chaque personne pourra découvrir son destinataire en privé.</p>
+          </div>
+
+          <div id="draw-state" class="draw-state" hidden>
+            <h2>À qui est-ce ton tour ?</h2>
+            <p>Choisissez votre prénom, puis révélez votre personne secrète.</p>
+            <select id="person-select" aria-label="Choisir une personne"></select>
+            <button class="primary-btn" id="reveal-button">Révéler mon Secret Santa</button>
+
+            <div id="reveal-card" class="reveal-card" hidden>
+              <span>Vous devez faire plaisir à...</span>
+              <strong id="revealed-name"></strong>
+              <button class="text-btn" id="hide-reveal">Cacher</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Mon Noël — gratuit et sans compte</span>
+    <a href="privacy.html">Confidentialité</a>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
